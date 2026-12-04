@@ -32,6 +32,11 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 
 ---
 
+> **协议文档 / Protocol reference:** [中文](docs/protocol.md) · [English](docs/protocol.en.md)
+> 60 条指令、状态帧语义、实测怪癖与客户端实现建议
+
+---
+
 ## 中文
 
 ### 安装
@@ -180,6 +185,7 @@ Home Assistant host to reach port 33080.
 ### License
 
 MIT — see [LICENSE](LICENSE).
+
 
 
 

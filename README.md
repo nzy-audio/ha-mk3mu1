@@ -10,7 +10,7 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 | | |
 |---|---|
 | **仓库 / Repository** | https://github.com/nzy-audio/ha-mk3mu1 |
-| **最新版本 / Version** | 2.1.1 |
+| **最新版本 / Version** | 2.1.5 |
 | **HA 版本 / Requires** | 2025.9+ |
 | **协议 / Protocol** | TCP `33080`，`CMD,keycode_xxx,END` |
 

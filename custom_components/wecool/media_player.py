@@ -71,11 +71,20 @@ async def async_setup_entry(
     connection: WeCoolConnection = hass.data[DOMAIN][entry.entry_id]
     name = entry.data.get("name", "MU-1 影音主机")
 
+    async def _async_update_state() -> dict:
+        """读状态；连不上时返回 online=False，不抛异常（避免刷 ERROR 日志）。"""
+        try:
+            state = await connection.async_read_state()
+        except ConnectionError as err:
+            _LOGGER.debug("%s 暂时不可达：%s", name, err)
+            return {"online": False}
+        return {"online": True, **(state or {})}
+
     coordinator = DataUpdateCoordinator(
         hass,
         _LOGGER,
         name=f"{name} 状态",
-        update_method=connection.async_read_state,
+        update_method=_async_update_state,
         update_interval=UPDATE_INTERVAL,
     )
     # 先把实体加上，再后台拉状态：设备响应慢时不会拖住整个启动
@@ -111,6 +120,12 @@ class WeCoolMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
     @property
     def _state_data(self) -> dict:
         return self.coordinator.data or {}
+
+    @property
+    def available(self) -> bool:
+        """设备读不到状态时标记为不可用，而不是报错。"""
+        data = self.coordinator.data or {}
+        return bool(data.get("online"))
 
     @property
     def _optimistic_active(self) -> bool:
@@ -219,6 +234,7 @@ class WeCoolMediaPlayer(CoordinatorEntity, MediaPlayerEntity):
             await asyncio.sleep(1.2)
 
         await self._send(command, source)
+
 
 
 

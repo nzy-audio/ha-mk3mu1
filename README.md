@@ -4,18 +4,18 @@
 
 Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV head units (TCP 33080).
 
-[![hassfest](https://github.com/vesen68/ha-mk3mu1/actions/workflows/hassfest.yml/badge.svg)](https://github.com/vesen68/ha-mk3mu1/actions/workflows/hassfest.yml)
+[![hassfest](https://github.com/nzy-audio/ha-mk3mu1/actions/workflows/hassfest.yml/badge.svg)](https://github.com/nzy-audio/ha-mk3mu1/actions/workflows/hassfest.yml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
 
 | | |
 |---|---|
-| **仓库 / Repository** | https://github.com/vesen68/ha-mk3mu1 |
+| **仓库 / Repository** | https://github.com/nzy-audio/ha-mk3mu1 |
 | **最新版本 / Version** | 2.1.1 |
 | **HA 版本 / Requires** | 2025.9+ |
 | **协议 / Protocol** | TCP `33080`，`CMD,keycode_xxx,END` |
 
 > 安装时请填写完整仓库地址：
-> `https://github.com/vesen68/ha-mk3mu1`
+> `https://github.com/nzy-audio/ha-mk3mu1`
 > When adding the custom repository in HACS, use the full URL above.
 
 **社区与支持 / Community & Support**
@@ -25,7 +25,7 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 | 中文社区 / Chinese community | https://www.nzy-audio.com/community/ |
 | English community | https://www.nzy-audio.com/en/community/ |
 | 邮箱 / Email | gmo@snailpower.net |
-| 问题反馈 / Issues | https://github.com/vesen68/ha-mk3mu1/issues |
+| 问题反馈 / Issues | https://github.com/nzy-audio/ha-mk3mu1/issues |
 
 [中文说明](#中文) · [English](#english)
 
@@ -38,13 +38,13 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 **方式 A：HACS 自定义仓库（推荐，可一键升级）**
 
 1. HACS → 右上角三个点 → **自定义存储库**
-2. 地址填 `https://github.com/vesen68/ha-mk3mu1`，类别选 **Integration**
+2. 地址填 `https://github.com/nzy-audio/ha-mk3mu1`，类别选 **Integration**
 3. 搜索 `MK-3MU-1` → 下载
 4. 重启 Home Assistant（设置 → 系统 → 电源 → 重启 Home Assistant）
 
 **方式 B：手动安装**
 
-从 [Releases](https://github.com/vesen68/ha-mk3mu1/releases) 下载 `MK-3MU-1.zip`，
+从 [Releases](https://github.com/nzy-audio/ha-mk3mu1/releases) 下载 `MK-3MU-1.zip`，
 解压后把 `custom_components/wecool` 整个文件夹放到：
 
 ```
@@ -96,7 +96,7 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 
 - 中文社区：https://www.nzy-audio.com/community/
 - 技术支持邮箱：**gmo@snailpower.net**
-- 问题反馈：https://github.com/vesen68/ha-mk3mu1/issues
+- 问题反馈：https://github.com/nzy-audio/ha-mk3mu1/issues
 
 ### 许可
 
@@ -111,13 +111,13 @@ MIT，见 [LICENSE](LICENSE)。
 **Option A — HACS custom repository (recommended, one-click updates)**
 
 1. HACS → three-dot menu → **Custom repositories**
-2. Repository: `https://github.com/vesen68/ha-mk3mu1`, Category: **Integration**
+2. Repository: `https://github.com/nzy-audio/ha-mk3mu1`, Category: **Integration**
 3. Search `MK-3MU-1` → Download
 4. Restart Home Assistant
 
 **Option B — manual**
 
-Download `MK-3MU-1.zip` from [Releases](https://github.com/vesen68/ha-mk3mu1/releases)
+Download `MK-3MU-1.zip` from [Releases](https://github.com/nzy-audio/ha-mk3mu1/releases)
 and extract it so the integration lives at:
 
 ```
@@ -172,9 +172,10 @@ Home Assistant host to reach port 33080.
 - Chinese community: https://www.nzy-audio.com/community/
 - English community: https://www.nzy-audio.com/en/community/
 - Support email: **gmo@snailpower.net**
-- Issues: https://github.com/vesen68/ha-mk3mu1/issues
+- Issues: https://github.com/nzy-audio/ha-mk3mu1/issues
 
 ### License
 
 MIT — see [LICENSE](LICENSE).
+
 

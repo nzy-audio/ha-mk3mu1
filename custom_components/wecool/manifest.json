@@ -4,10 +4,12 @@
   "codeowners": ["@vesen68"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/vesen68/ha-mk3mu1",
+  "documentation": "https://github.com/nzy-audio/ha-mk3mu1",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/vesen68/ha-mk3mu1/issues",
+  "issue_tracker": "https://github.com/nzy-audio/ha-mk3mu1/issues",
   "requirements": [],
-  "version": "2.1.3"
+  "version": "2.1.4"
 }
+
+

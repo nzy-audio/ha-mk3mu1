@@ -2,6 +2,11 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 2.1.2 — 2026-12-04
+
+### 文档
+- README 增加中英文社区入口与支持邮箱（gmo@snailpower.net）
+- manifest 补齐 `documentation`、`issue_tracker`、`codeowners`
 ## 2.1.1 — 2026-12-04
 
 ### 安全
@@ -34,3 +39,4 @@
 ## 1.0.0 — 2026-07
 
 - 厂家原始版本：14 条基础指令，无状态回读，需删除重建才能换 IP
+

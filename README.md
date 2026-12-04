@@ -18,6 +18,15 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 > `https://github.com/vesen68/ha-mk3mu1`
 > When adding the custom repository in HACS, use the full URL above.
 
+**社区与支持 / Community & Support**
+
+| 渠道 / Channel | 地址 / Link |
+|---|---|
+| 中文社区 / Chinese community | https://www.nzy-audio.com/community/ |
+| English community | https://www.nzy-audio.com/en/community/ |
+| 邮箱 / Email | gmo@snailpower.net |
+| 问题反馈 / Issues | https://github.com/vesen68/ha-mk3mu1/issues |
+
 [中文说明](#中文) · [English](#english)
 
 ---
@@ -82,6 +91,12 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 
 设备协议是**无认证的明文 TCP**，同网段任意设备都能控制它。
 建议将影音主机划入独立 VLAN，只放行 Home Assistant 的 IP 访问 33080。
+
+### 社区与支持
+
+- 中文社区：https://www.nzy-audio.com/community/
+- 技术支持邮箱：**gmo@snailpower.net**
+- 问题反馈：https://github.com/vesen68/ha-mk3mu1/issues
 
 ### 许可
 
@@ -152,6 +167,14 @@ The device speaks **unauthenticated plaintext TCP** on port 33080; anyone on the
 same subnet can control it. Put the unit on an isolated VLAN and allow only the
 Home Assistant host to reach port 33080.
 
+### Community & Support
+
+- Chinese community: https://www.nzy-audio.com/community/
+- English community: https://www.nzy-audio.com/en/community/
+- Support email: **gmo@snailpower.net**
+- Issues: https://github.com/vesen68/ha-mk3mu1/issues
+
 ### License
 
 MIT — see [LICENSE](LICENSE).
+

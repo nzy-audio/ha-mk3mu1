@@ -16,6 +16,7 @@ from .wecool_connection import WeCoolConnection
 _LOGGER = logging.getLogger(__name__)
 
 DOMAIN = "wecool"
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = ["media_player", "button"]
 
 SERVICE_SEND_KEY = "send_key"
@@ -96,4 +97,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if connection:
             await connection.async_close()
     return unload_ok
+
 

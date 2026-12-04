@@ -9,7 +9,8 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/nzy-audio/ha-mk3mu1/issues",
   "requirements": [],
-  "version": "2.1.4"
+  "version": "2.1.5"
 }
+
 
 

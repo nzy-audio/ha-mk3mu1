@@ -1,0 +1,18 @@
+send_key:
+  name: 发送按键
+  description: 向 MU-1 发送 TCP/IP 协议里的任意 keycode（如 keycode_number_5）
+  fields:
+    entity_id:
+      name: 目标实体
+      description: 留空则发给所有已配置的 MU-1 设备
+      example: button.mu1_shang
+      selector:
+        entity:
+          integration: wecool
+    key:
+      name: keycode
+      description: 协议里的按键码，例如 keycode_number_5、keycode_program_a
+      example: keycode_number_5
+      required: true
+      selector:
+        text:

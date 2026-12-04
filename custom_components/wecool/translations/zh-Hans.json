@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "配置 MK-3MU-1 影音主机",
+        "description": "输入影音主机的 IP 地址（需与 Home Assistant 在同一局域网）",
+        "data": {
+          "host": "IP 地址",
+          "port": "端口号",
+          "name": "设备名称"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到设备，请检查 IP 地址、端口（默认 33080）和网络",
+      "unknown": "发生未知错误"
+    },
+    "abort": {
+      "already_configured": "该设备已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "修改设备地址",
+        "description": "主机换了 IP 或端口时在这里改，不需要删除再重建",
+        "data": {
+          "host": "IP 地址",
+          "port": "端口号"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "新地址连不上，未保存"
+    }
+  }
+}

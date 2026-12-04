@@ -1,28 +1,42 @@
-# MK-3MU-1 · Home Assistant 集成
+# MK-3MU-1 · Home Assistant 集成 / Integration
 
 蜗牛音响 **MK-3 / MU-1** 家庭影院主机的 Home Assistant 自定义集成（TCP/IP 控制，端口 33080）。
+
+Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV head units (TCP 33080).
 
 [![hassfest](https://github.com/vesen68/ha-mk3mu1/actions/workflows/hassfest.yml/badge.svg)](https://github.com/vesen68/ha-mk3mu1/actions/workflows/hassfest.yml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
 
-- 支持版本：Home Assistant **2025.9+**
-- 当前版本：**2.1.1**
-- 控制协议：TCP `33080`，`CMD,keycode_xxx,END`，设备主动推送状态帧
+| | |
+|---|---|
+| **仓库 / Repository** | https://github.com/vesen68/ha-mk3mu1 |
+| **最新版本 / Version** | 2.1.1 |
+| **HA 版本 / Requires** | 2025.9+ |
+| **协议 / Protocol** | TCP `33080`，`CMD,keycode_xxx,END` |
+
+> 安装时请填写完整仓库地址：
+> `https://github.com/vesen68/ha-mk3mu1`
+> When adding the custom repository in HACS, use the full URL above.
+
+[中文说明](#中文) · [English](#english)
 
 ---
 
-## 安装
+## 中文
 
-### 方式 A：HACS 自定义仓库（推荐，可一键升级）
+### 安装
+
+**方式 A：HACS 自定义仓库（推荐，可一键升级）**
 
 1. HACS → 右上角三个点 → **自定义存储库**
-2. 填入本仓库地址，类别选 **Integration**
-3. 搜索「MK-3MU-1」→ 下载
-4. 重启 Home Assistant
+2. 地址填 `https://github.com/vesen68/ha-mk3mu1`，类别选 **Integration**
+3. 搜索 `MK-3MU-1` → 下载
+4. 重启 Home Assistant（设置 → 系统 → 电源 → 重启 Home Assistant）
 
-### 方式 B：手动安装
+**方式 B：手动安装**
 
-把 `custom_components/wecool` 整个文件夹放到：
+从 [Releases](https://github.com/vesen68/ha-mk3mu1/releases) 下载 `MK-3MU-1.zip`，
+解压后把 `custom_components/wecool` 整个文件夹放到：
 
 ```
 /config/custom_components/wecool
@@ -30,61 +44,114 @@
 
 重启 Home Assistant。
 
-> **注意目录名**：本集成 domain 是 `wecool`，文件夹必须叫 `wecool`。
-> 如果你之前装过厂家的 `MK-3MU-1` 目录版本，**先把旧目录删掉再装**，否则会重复加载。
+> **目录名必须是 `wecool`**（等于集成 domain）。如果之前装过厂家的 `MK-3MU-1`
+> 目录，先删掉再装，两个目录不能同时存在。
 
 ### 添加设备
 
 设置 → 设备与服务 → 添加集成 → 搜 `MK-3MU-1` → 填 IP、端口（33080）、名称。
 
----
-
-## 实体
+### 实体
 
 | 实体 | 说明 |
 |---|---|
 | `media_player.<设备名>` | 开关机、播放/暂停/停止、上下曲、音量±、静音、4 种模式 |
-| `button.*`（30 个） | 遥控按键：方向、确认、返回、菜单、主页、翻页、快退快进、重唱、原伴唱、升降调、气氛、字幕、音轨、信息、演示、HDMI、蓝牙 |
-| 服务 `wecool.send_key` | 发任意 keycode（仅管理员），覆盖协议剩余指令 |
+| `button.*`（30 个） | 方向、确认、返回、菜单、主页、翻页、快退快进、重唱、原伴唱、升降调、气氛、字幕、音轨、信息、演示、HDMI、蓝牙 |
+| 服务 `wecool.send_key` | 发任意 keycode（仅管理员） |
 
 状态属性：`设备模式`、`播放状态`、`media_title`（曲目）、`设备地址`。
 
----
-
-## 已知限制（TCP/IP 协议决定）
+### 已知限制（协议决定）
 
 | 限制 | 原因 |
 |---|---|
 | 没有音量数值 | 协议只有「音量±/静音」，无读数 |
 | 没有播放进度 | 协议无进度帧 |
 | 没有播放列表 | 只推送当前曲目 |
-| 没有「上一曲」 | 协议只有「快退」，无上一曲键码 |
+| 没有「上一曲」 | 协议只有「快退」 |
 | 电影模式下 `切歌` 表现为快进 | 固件在不同模式下语义不同 |
-| 待机时不响应模式键 | 集成已自动「先进场再切模式」 |
+| 待机不响应模式键 | 集成已自动「先进场再切模式」 |
 
----
+### 常见问题
 
-## 常见问题
+- **换 IP 了？** 设备与服务 → MK-3MU-1 → 配置 → 直接改，无需重建
+- **实体不可用？** 8 秒内读不到状态帧，检查主机电源 / IP / 33080 连通性
+- **升级后实体重复？** 确认 `custom_components` 下只有 `wecool` 一个目录
 
-**主机换了 IP？**
-设备与服务 → MK-3MU-1 → **配置** → 直接改，不用删除重建。
-
-**实体不可用？**
-8 秒内读不到状态帧：检查主机是否开机、IP 是否变化、33080 是否可连通。
-
-**升级后实体重复？**
-确认 `/config/custom_components/` 下只有 `wecool` 一个目录。
-
----
-
-## 安全
+### 安全
 
 设备协议是**无认证的明文 TCP**，同网段任意设备都能控制它。
 建议将影音主机划入独立 VLAN，只放行 Home Assistant 的 IP 访问 33080。
 
----
-
-## 许可
+### 许可
 
 MIT，见 [LICENSE](LICENSE)。
 
+---
+
+## English
+
+### Installation
+
+**Option A — HACS custom repository (recommended, one-click updates)**
+
+1. HACS → three-dot menu → **Custom repositories**
+2. Repository: `https://github.com/vesen68/ha-mk3mu1`, Category: **Integration**
+3. Search `MK-3MU-1` → Download
+4. Restart Home Assistant
+
+**Option B — manual**
+
+Download `MK-3MU-1.zip` from [Releases](https://github.com/vesen68/ha-mk3mu1/releases)
+and extract it so the integration lives at:
+
+```
+/config/custom_components/wecool
+```
+
+Restart Home Assistant.
+
+> The folder **must** be named `wecool` (the integration domain). Remove any
+> previous `MK-3MU-1` folder first — two copies cannot coexist.
+
+### Add the device
+
+Settings → Devices & Services → Add Integration → search `MK-3MU-1` → enter IP,
+port (33080) and a name.
+
+### Entities
+
+| Entity | Description |
+|---|---|
+| `media_player.<name>` | Power, play/pause/stop, previous/next, volume ±, mute, 4 modes |
+| `button.*` (30) | D-pad, OK, back, menu, home, page up/down, rewind/fast-forward, replay, voice, key ±, sound effects, subtitle, audio, info, demos, HDMI, Bluetooth |
+| Service `wecool.send_key` | Send any keycode (admin only) |
+
+Attributes: device mode, play status, current track, device address.
+
+### Known limitations (protocol)
+
+| Limitation | Reason |
+|---|---|
+| No volume level | Protocol only exposes volume ±/mute |
+| No playback position | No progress frame |
+| No playlist | Only the current track is pushed |
+| No "previous track" | Protocol has rewind only |
+| `Next` behaves as fast-forward in movie mode | Firmware semantics differ per mode |
+| Mode keys ignored in standby | Integration sends "enter" first automatically |
+
+### FAQ
+
+- **Device changed IP?** Settings → Devices & Services → MK-3MU-1 → Configure → edit in place
+- **Entity unavailable?** No status frame within 8 s — check power, IP, port 33080
+- **Duplicate entities after upgrade?** Ensure only `wecool` exists under `custom_components`
+
+### Security
+
+The device speaks **unauthenticated plaintext TCP** on port 33080; anyone on the
+same subnet can control it. Put the unit on an isolated VLAN and allow only the
+Home Assistant host to reach port 33080.
+
+### License
+
+MIT — see [LICENSE](LICENSE).

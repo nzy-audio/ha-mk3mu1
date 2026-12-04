@@ -23,6 +23,7 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 | 渠道 / Channel | 地址 / Link |
 |---|---|
 | 中文社区 / Chinese community | https://www.nzy-audio.com/community/ |
+| 国际官网 / International site | https://www.snailpower.net/ |
 | English community | https://www.nzy-audio.com/en/community/ |
 | 邮箱 / Email | gmo@snailpower.net |
 | 问题反馈 / Issues | https://github.com/nzy-audio/ha-mk3mu1/issues |
@@ -95,6 +96,7 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 ### 社区与支持
 
 - 中文社区：https://www.nzy-audio.com/community/
+- 国际官网：https://www.snailpower.net/
 - 技术支持邮箱：**gmo@snailpower.net**
 - 问题反馈：https://github.com/nzy-audio/ha-mk3mu1/issues
 
@@ -170,6 +172,7 @@ Home Assistant host to reach port 33080.
 ### Community & Support
 
 - Chinese community: https://www.nzy-audio.com/community/
+- International site: https://www.snailpower.net/
 - English community: https://www.nzy-audio.com/en/community/
 - Support email: **gmo@snailpower.net**
 - Issues: https://github.com/nzy-audio/ha-mk3mu1/issues
@@ -177,5 +180,6 @@ Home Assistant host to reach port 33080.
 ### License
 
 MIT — see [LICENSE](LICENSE).
+
 
 

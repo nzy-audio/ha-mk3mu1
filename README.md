@@ -39,6 +39,15 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 
 ## 中文
 
+### 支持的型号
+
+| 型号 | 类型 | 协议 | 验证状态 |
+|---|---|---|---|
+| MK-3 | 4K 影音主机 | TCP 33080 | 已验证 |
+| MU-1 | 8K 影音主机 | TCP 33080 | 已验证 |
+
+> 其他型号未验证。同一台主机只能装一个集成：厂家的 `MK-3MU-1` 与本集成二选一。
+
 ### 安装
 
 **方式 A：HACS 自定义仓库（推荐，可一键升级）**
@@ -92,6 +101,10 @@ Home Assistant custom integration for **WeCool / SNAIL POWER MK-3 / MU-1** AV he
 - **换 IP 了？** 设备与服务 → MK-3MU-1 → 配置 → 直接改，无需重建
 - **实体不可用？** 8 秒内读不到状态帧，检查主机电源 / IP / 33080 连通性
 - **升级后实体重复？** 确认 `custom_components` 下只有 `wecool` 一个目录
+- **HACS 商店里搜不到？** 还在 HACS 默认仓库审核中；先用上面的「自定义存储库」方式，合并后可直接搜到
+- **需要公网或云吗？** 不需要，局域网直连即可；不要把 33080 映射到公网
+- **为什么没有音量数值 / 上一曲？** 协议只提供「音量±/静音」和「快退」，不是集成漏做
+- **多区 / 多台主机？** 一台主机一个集成实例，多台分别添加
 
 ### 安全
 
@@ -112,6 +125,16 @@ MIT，见 [LICENSE](LICENSE)。
 ---
 
 ## English
+
+### Supported models
+
+| Model | Type | Protocol | Verified |
+|---|---|---|---|
+| MK-3 | 4K AV head unit | TCP 33080 | Yes |
+| MU-1 | 8K AV head unit | TCP 33080 | Yes |
+
+> Other models are unverified. Only one integration can own a unit: the factory
+> `MK-3MU-1` integration or this one, not both.
 
 ### Installation
 
@@ -167,6 +190,10 @@ Attributes: device mode, play status, current track, device address.
 - **Device changed IP?** Settings → Devices & Services → MK-3MU-1 → Configure → edit in place
 - **Entity unavailable?** No status frame within 8 s — check power, IP, port 33080
 - **Duplicate entities after upgrade?** Ensure only `wecool` exists under `custom_components`
+- **Not in the HACS store yet?** The default-repository PR is still under review; use the custom-repository route above until it is merged
+- **Does it need cloud or port forwarding?** No. It talks to the unit on your LAN; never expose 33080 to the internet
+- **Why no volume level or previous track?** The protocol only exposes volume ±/mute and rewind; the integration cannot invent them
+- **Multiple units or zones?** One integration entry per unit; add each unit separately
 
 ### Security
 
